@@ -18,11 +18,11 @@
   },
   "Vite (releases)": {
    "url": "https://github.com/vitejs/vite/releases.atom",
-   "ultimo": "v8.4.0-beta.1"
+   "ultimo": "v8.4.0"
   },
   "Claude Code (releases)": {
    "url": "https://github.com/anthropics/claude-code/releases.atom",
-   "ultimo": "v2.1.330"
+   "ultimo": "v2.1.332"
   },
   "Model Context Protocol (releases)": {
    "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/releases.atom",
@@ -41,5 +41,5 @@
    "ultimo": "What's New in WebGPU (Chrome 155-156)"
   }
  },
- "checked": "2026-11-23"
+ "checked": "2026-11-30"
 }
