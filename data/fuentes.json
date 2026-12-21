@@ -14,15 +14,15 @@
   },
   "TypeScript (releases)": {
    "url": "https://github.com/microsoft/TypeScript/releases.atom",
-   "ultimo": "TypeScript 7.1.1 RC"
+   "ultimo": "vscode-typescript/v1.1.0"
   },
   "Vite (releases)": {
    "url": "https://github.com/vitejs/vite/releases.atom",
-   "ultimo": "v8.4.3"
+   "ultimo": "v8.4.5"
   },
   "Claude Code (releases)": {
    "url": "https://github.com/anthropics/claude-code/releases.atom",
-   "ultimo": "v2.1.347"
+   "ultimo": "v2.1.353"
   },
   "Model Context Protocol (releases)": {
    "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/releases.atom",
@@ -34,12 +34,12 @@
   },
   "web.dev (blog)": {
    "url": "https://web.dev/feed.xml",
-   "ultimo": "New to the web platform in September"
+   "ultimo": "New to the web platform in November"
   },
   "Chrome for Developers (blog)": {
    "url": "https://developer.chrome.com/static/blog/feed.xml",
-   "ultimo": "Direct3D 12 video encoding ships in Chrome on Windows"
+   "ultimo": "Polyfill view transitions with view-transitions-mock"
   }
  },
- "checked": "2026-12-15"
+ "checked": "2026-12-21"
 }
