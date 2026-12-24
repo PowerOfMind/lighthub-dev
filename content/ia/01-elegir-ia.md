@@ -2,15 +2,16 @@
 title: Qué IA usar para cada cosa
 desc: IA para programar y crear contenido, con criterios para elegir entre asistentes, buscadores y agentes según la tarea y el contexto disponible.
 ---
-No hay una IA "mejor". Hay tareas y herramientas. Prueba la misma pregunta en dos antes de fiarte de una.
+No hay una IA "mejor". Hay tareas y herramientas. Prueba la misma pregunta en dos antes de fiarte de una. Los nombres y precios actuales están en [los últimos modelos](@/ia/ultimos-modelos-de-ia).
 
 | Necesitas | Empieza por | Por qué |
 |---|---|---|
 | Programar dentro de tu repo | Claude Code, Codex CLI, Cursor, Copilot | Leen y editan tus ficheros y ejecutan tests |
 | Entender un error o diseñar una solución | Claude o ChatGPT (chat) | Razonan con el contexto que pegues |
 | Información reciente (versiones, precios, noticias) | Buscador con IA (Perplexity, ChatGPT/Gemini con búsqueda) | Citan fuentes; el modelo "a secas" se queda en su fecha de corte |
-| Documento enorme o muchos PDF | Modelos de contexto largo (Gemini, Claude) | Caben más páginas |
-| Imágenes, vídeo, audio | Gemini, ChatGPT, herramientas especializadas | Son multimodales |
+| Documento enorme o muchos PDF | Claude, Gemini o GPT, todos con cerca de un millón de tokens | Caben más páginas |
+| Entender vídeo o audio | Gemini, GPT-6.3 Astra | Claude solo recibe texto e imágenes |
+| Crear o editar imágenes | Nano Banana (Google), GPT-Image (OpenAI) | Cambian un detalle sin rehacer el resto |
 | Automatizar tareas repetidas | Agentes con herramientas (ver [agentes](@/ia/agentes)) | Encadenan pasos |
 
 ## Reglas que ahorran tiempo

@@ -2,15 +2,16 @@
 title: Which AI to use for what
 desc: AI tools serve different tasks. Compare coding agents, chat assistants and AI search, and learn when to check sources or protect data.
 ---
-There is no "best" AI. There are tasks and tools. Try the same question in two of them before trusting one.
+There is no "best" AI. There are tasks and tools. Try the same question in two of them before trusting one. Current names and prices are in [the latest AI models](@/ia/ultimos-modelos-de-ia).
 
 | You need | Start with | Why |
 |---|---|---|
 | Coding inside your repo | Claude Code, Codex CLI, Cursor, Copilot | They read and edit your files and run tests |
 | Understand an error or design a solution | Claude or ChatGPT (chat) | They reason over the context you paste |
 | Recent information (versions, prices, news) | AI search (Perplexity, ChatGPT/Gemini with search) | They cite sources; a bare model stops at its cutoff date |
-| A huge document or many PDFs | Long-context models (Gemini, Claude) | More pages fit |
-| Images, video, audio | Gemini, ChatGPT, specialised tools | They are multimodal |
+| A huge document or many PDFs | Claude, Gemini or GPT, all with about a million tokens | More pages fit |
+| Understanding video or audio | Gemini, GPT-6.3 Astra | Claude only takes text and images |
+| Creating or editing images | Nano Banana (Google), GPT-Image (OpenAI) | They change one detail without redoing the rest |
 | Automating repetitive tasks | Agents with tools (see [agents](@/ia/agentes)) | They chain steps |
 
 ## Rules that save time

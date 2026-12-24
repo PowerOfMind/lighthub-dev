@@ -89,23 +89,22 @@ def slugify(s):
 
 # ---------- Markdown mínimo ----------
 def inline(t, base):
-    out = []
-    for p in re.split(r"(`[^`]+`)", t):
-        if len(p) > 1 and p[0] == "`" and p[-1] == "`":
-            out.append("<code>" + esc(p[1:-1]) + "</code>")
-            continue
-        p = esc(p)
-        p = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", p)
-        p = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", p)
-        def link(m):
-            u = m.group(2)
-            if u.startswith("@/"):
-                return f'<a href="{base}{u[2:]}.html">{m.group(1)}</a>'
-            ext = ' rel="noopener" target="_blank"' if u.startswith("http") else ""
-            return f'<a href="{u}"{ext}>{m.group(1)}</a>'
-        p = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, p)
-        out.append(p)
-    return "".join(out)
+    codes = []
+    def guarda(m):
+        codes.append("<code>" + esc(m.group(0)[1:-1]) + "</code>")
+        return f"\x00{len(codes) - 1}\x00"
+    # El código se aparta antes de tratar negritas y enlaces: así funcionan alrededor de él y no dentro.
+    p = esc(re.sub(r"`[^`]+`", guarda, t))
+    p = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", p)
+    p = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", p)
+    def link(m):
+        u = m.group(2)
+        if u.startswith("@/"):
+            return f'<a href="{base}{u[2:]}.html">{m.group(1)}</a>'
+        ext = ' rel="noopener" target="_blank"' if u.startswith("http") else ""
+        return f'<a href="{u}"{ext}>{m.group(1)}</a>'
+    p = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, p)
+    return re.sub(r"\x00(\d+)\x00", lambda m: codes[int(m.group(1))], p)
 
 BLOCK = re.compile(r"^(```|!\[|#{2,3} |\||>|\s*([-*]|\d+\.) )")
 CALLOUTS = {"TIP": "Truco", "WARN": "Cuidado", "AI": "Con IA", "SEC": "Seguridad", "NOTE": "Nota"}
@@ -154,8 +153,10 @@ def md(src, base, heads=None):
             m = re.match(r"\[!(\w+)\]\s*(.*)", q[0])
             if m and m.group(1) in CALLOUTS:
                 k = m.group(1)
-                rest = ([m.group(2)] if m.group(2) else []) + q[1:]
-                h.append(f'<aside class="callout {k.lower()}"><b>{CALLOUTS[k]}</b>{md(chr(10).join(rest), base)}</aside>')
+                tit = m.group(2).strip()
+                # El título va en su propia línea; si repite la etiqueta («Con IA»), sobra.
+                tit = f'<p class="ct">{inline(tit, base)}</p>' if tit and tit != CALLOUTS[k] else ""
+                h.append(f'<aside class="callout {k.lower()}"><b>{CALLOUTS[k]}</b>{tit}{md(chr(10).join(q[1:]), base)}</aside>')
             else:
                 h.append("<blockquote>" + md("\n".join(q), base) + "</blockquote>")
         elif re.match(r"\s*([-*]|\d+\.) ", l):

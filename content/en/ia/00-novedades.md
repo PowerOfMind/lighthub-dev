@@ -6,7 +6,7 @@ pkgs: @anthropic-ai/sdk, @anthropic-ai/claude-agent-sdk, @modelcontextprotocol/s
 Reviewed on 24 December 2026. This is the page on this site that expires fastest: trust the date and check anything you are going to pay for on the provider's site.
 
 > [!NOTE] Scope
-> Only what was checked against official documentation or repositories is here. That is why there is more detail on Claude and MCP than on other providers: this is not a comparison or a recommendation. For OpenAI and Google, see their [OpenAI models](https://platform.openai.com/docs/models) and [Gemini models](https://ai.google.dev/gemini-api/docs/models) pages.
+> Only what was checked against official documentation or repositories is here. This page focuses on Claude and MCP. To compare with **GPT-6.3** and **Gemini**, and see what each can do, go to [the latest AI models](@/ia/ultimos-modelos-de-ia).
 
 ## Current Claude models
 | Model | Identifier | For | Input / output per million |

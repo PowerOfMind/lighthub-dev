@@ -16,11 +16,17 @@
   "@anthropic-ai/claude-agent-sdk": {
    "v": "0.3.358"
   },
+  "@anthropic-ai/claude-code": {
+   "v": "2.1.358"
+  },
   "@anthropic-ai/sdk": {
    "v": "1.25.0"
   },
   "@google/genai": {
    "v": "3.12.0"
+  },
+  "@hono/node-server": {
+   "v": "2.2.0"
   },
   "@lit-labs/signals": {
    "v": "0.3.0"
@@ -54,6 +60,9 @@
   },
   "@openai/codex": {
    "v": "0.180.0"
+  },
+  "@playwright/mcp": {
+   "v": "0.0.88"
   },
   "@playwright/test": {
    "v": "1.66.1"

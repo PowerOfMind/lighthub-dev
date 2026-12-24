@@ -154,6 +154,7 @@ td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top}
 .callout{margin:0 0 14px;padding:12px 16px;border-left:4px solid var(--warn);background:var(--surface-2);border-radius:0 12px 12px 0}
 .callout>b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .callout p{font-size:16.5px;line-height:1.65;margin:.3em 0}
+.callout .ct{font-weight:700}
 .callout.tip{border-left-color:var(--ok);background:var(--ok-soft)}.callout.warn{border-left-color:var(--warn);background:var(--warn-soft)}
 .callout.ai{border-left-color:var(--ai);background:var(--ai-soft)}.callout.sec{border-left-color:var(--bad);background:var(--bad-soft)}
 blockquote{margin:0 0 14px;padding:0 16px;border-left:3px solid var(--line);color:var(--muted)}
