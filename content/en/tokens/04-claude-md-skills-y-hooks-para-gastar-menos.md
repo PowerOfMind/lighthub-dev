@@ -17,7 +17,7 @@ docs/ — decisions and guides
 Put the detailed procedure for a specialised task in a skill. The base context then retains only what is needed to navigate the project.
 
 ## Filter without hiding failures
-A hook can preprocess data before Claude sees it. The documentation describes a `PreToolUse` hook for Bash that filters output from `npm test`, `pytest` or `go test` with `grep` to retain failures; consult the official example and check your hooks with `/hooks`.
+A hook can preprocess data before Claude sees it. The documentation describes a `PreToolUse` hook for Bash that trims output from `npm test`, `pytest` or `go test` to its last 100 lines; consult the official example and check your hooks with `/hooks`.
 
 > [!WARN] Preserve diagnostics
 > Check that the filter does not hide relevant errors or make a failing test look successful. Keep access to full output for investigations.

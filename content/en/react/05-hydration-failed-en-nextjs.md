@@ -31,7 +31,7 @@ export default function TimeZone() {
 ```
 3. Fix HTML nesting and avoid `window`-based conditions during the initial render.
 
-For client-only content, `next/dynamic` with `{ ssr: false }` is another option. `suppressHydrationWarning={true}` is an emergency escape hatch: it works only one level deep and React does not try to patch the text.
+For client-only content, `next/dynamic` with `{ ssr: false }` is another option. React 19.3 adds a direct route: call `use(browser())` (`browser` comes from `react-dom`) inside a `<Suspense>` and that component is not rendered on the server. `suppressHydrationWarning={true}` is an emergency escape hatch: it works only one level deep and React does not try to patch the text.
 
 ## How to verify the fix
 Reload the page directly and check the console and initial output. Repeat without extensions and in a production build.

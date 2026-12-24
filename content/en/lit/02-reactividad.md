@@ -7,7 +7,7 @@ pkgs: lit
 - `@property()` / `static properties`: the component's input API.
 - `@state()`: internal state, no attribute, private.
 
-`@property` options: `attribute` (name or `false`), `type`, `converter`, `reflect`, `hasChanged` (default `!==`), `noAccessor`, `state`.
+`@property` options: `attribute` (name or `false`), `type`, `converter`, `reflect`, `hasChanged` (default `!==`), `noAccessor`, `state`, `useDefault` (Lit 3.3: the initial value is not reflected as an attribute).
 
 ## Flow
 setter → `requestUpdate()` → compare with `hasChanged` → if changed, **batched async update (microtask)** → `update()` → `render()`.

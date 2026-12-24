@@ -24,7 +24,7 @@ La **descripción** es lo más importante: decide cuándo se activa. Escríbela 
 | Pieza | Para qué | Dónde (Claude Code) |
 |---|---|---|
 | Mapa del proyecto | Contexto fijo del repo | `CLAUDE.md` |
-| Comando propio | Atajo `/mi-comando` con un prompt | `.claude/commands/` |
+| Comando propio | Atajo `/mi-comando` con un prompt | Ahora es una skill: `.claude/skills/mi-comando/SKILL.md` (`.claude/commands/` sigue funcionando) |
 | Subagente | Especialista con su propio contexto | `.claude/agents/*.md` |
 | Hook | Código que **siempre** se ejecuta ante un evento (antes/después de una herramienta) | `settings.json` |
 | MCP | Conectar herramientas y datos externos | ver [MCP](@/ia/mcp) |
@@ -36,6 +36,8 @@ La **descripción** es lo más importante: decide cuándo se activa. Escríbela 
 - Una skill, una tarea. Si hace tres cosas, son tres skills.
 - Instrucciones en pasos comprobables; incluye un ejemplo de salida.
 - No metas secretos en el `SKILL.md`.
+- Si tiene efectos (desplegar, enviar), añade `disable-model-invocation: true` en la cabecera: solo se ejecutará cuando la escribas tú.
+- Mantén `SKILL.md` por debajo de 500 líneas y mueve el detalle a ficheros de apoyo.
 - Pruébala con 3 peticiones reales y ajusta la descripción hasta que se active sola.
 
 === esquema

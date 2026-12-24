@@ -30,6 +30,7 @@ function f(r: Res) { if (r.ok) r.data; else r.error; }   // TS estrecha el tipo
 | `Object is possibly 'undefined'` | Comprueba antes, `?.`, `??`; evita `!` salvo certeza |
 | `Type 'X' is not assignable to 'Y'` | Revisa la forma; no lo silencies con `as any` |
 | `Cannot find module` | `moduleResolution`, paths, o falta `@types/...` |
+| `Cannot find name 'process'` tras actualizar | Desde TypeScript 6, `types` está vacío: añade `"types": ["node"]` |
 | `Property does not exist on type` | El tipo es demasiado ancho: estréchalo |
 | Funciona en el editor, falla en build | Versiones distintas de TS; usa la del proyecto |
 
@@ -40,7 +41,7 @@ function f(r: Res) { if (r.ok) r.data; else r.error; }   // TS estrecha el tipo
 ```
 
 > [!NOTE] TypeScript 7
-> La línea 7.x es el compilador reescrito en código nativo (mucho más rápido). Si migras, revisa las notas de la versión: algunas opciones antiguas de `tsconfig` se han retirado o cambiado. El lenguaje y los tipos de esta página no cambian.
+> La línea 7.x es el compilador reescrito en código nativo (mucho más rápido). TypeScript 6 cambió valores por defecto (`strict: true`, `types: []`, `rootDir: "."`) y marcó como obsoletas `moduleResolution: node`, `baseUrl` o `target: es5`; TypeScript 7 ya no las admite. Pasa primero por la 6 y corrige sus avisos. Detalle en [novedades de JS y TS](@/js-ts/novedades).
 
 > [!AI] Atajos peligrosos
 > Ante un error de tipos, la IA a menudo añade `as any` o `// @ts-ignore`. Pídele que entienda el tipo real en vez de callarlo.

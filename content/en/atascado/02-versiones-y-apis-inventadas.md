@@ -14,7 +14,7 @@ The model learns from code of **many versions at once**. It mixes `react-router`
 - Examples that use `lit-element`, `componentWillMount`, `getServerSideProps` in a project that does not support them.
 
 ## What to do
-1. Give it the version **and** the paradigm: "Next 15 App Router", "Angular standalone with signals".
+1. Give it the version **and** the paradigm: "Next 16 App Router", "Angular standalone with signals".
 2. Paste the doc fragment or the real `.d.ts`: `node_modules/<pkg>/dist/*.d.ts` is the truth for your version.
 3. `npm ls <pkg>` to see which version is really installed (there may be two).
 4. Read the migration guide for the latest major version.
@@ -37,7 +37,7 @@ npm view lit dist-tags
 - Mixed versions — the model saw React Router v5 and v7 at once.
 - Old paradigm — NgModules, pages/, class components.
 # Fixes
-- State version and paradigm — "Next 15 App Router".
+- State version and paradigm — "Next 16 App Router".
 - The real .d.ts — node_modules/<pkg>/dist/*.d.ts is the truth.
 - npm ls — which version is really installed.
 === test

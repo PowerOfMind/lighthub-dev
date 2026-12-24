@@ -1,7 +1,7 @@
 ---
 title: Crear agentes
 desc: Agentes de IA para desarrolladores, con un bucle básico en TypeScript, herramientas y límites de ejecución para mantener el control.
-pkgs: "@anthropic-ai/sdk", "@modelcontextprotocol/sdk"
+pkgs: "@anthropic-ai/sdk", "@modelcontextprotocol/client"
 ---
 ## Qué es
 Un agente es un **modelo en bucle con herramientas**: decide, llama a una herramienta, lee el resultado y vuelve a decidir hasta terminar.
@@ -14,11 +14,11 @@ objetivo → el modelo elige acción → herramienta (leer, buscar, ejecutar) �
 ```ts
 import Anthropic from '@anthropic-ai/sdk';
 const client = new Anthropic();           // lee ANTHROPIC_API_KEY del entorno
-const messages = [{role: 'user', content: 'Resume los TODO de src/'}];
+const messages: Anthropic.MessageParam[] = [{role: 'user', content: 'Resume los TODO de src/'}];
 
 for (let paso = 0; paso < 10; paso++) {    // tope de pasos
   const r = await client.messages.create({
-    model: MODELO, max_tokens: 1024, tools, messages,
+    model: MODELO, max_tokens: 16000, tools, messages,
   });
   messages.push({role: 'assistant', content: r.content});
   if (r.stop_reason !== 'tool_use') break;
@@ -26,6 +26,9 @@ for (let paso = 0; paso < 10; paso++) {    // tope de pasos
   messages.push({role: 'user', content: resultados});
 }
 ```
+
+> [!NOTE] Con modelos actuales
+> `max_tokens` incluye el pensamiento: si lo dejas corto, la respuesta se trunca. Comprueba `stop_reason` antes de usar el resultado (`max_tokens` y `refusal` también terminan el bucle). En el SDK 1.x ya no existen `temperature`, `top_p` ni `top_k`. Si no necesitas controlar cada paso, el SDK trae el bucle hecho: `client.beta.messages.toolRunner`.
 
 ## Cómo no perder el control
 - **Tope de pasos y de gasto** siempre.

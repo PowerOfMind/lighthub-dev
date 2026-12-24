@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-21",
+ "checked": "2026-12-24",
  "pkgs": {
   "@angular/cli": {
    "v": "22.3.2"
@@ -13,8 +13,17 @@
   "@angular/forms": {
    "v": "22.3.4"
   },
+  "@anthropic-ai/claude-agent-sdk": {
+   "v": "0.3.358"
+  },
   "@anthropic-ai/sdk": {
-   "v": "1.23.0"
+   "v": "1.25.0"
+  },
+  "@google/genai": {
+   "v": "3.12.0"
+  },
+  "@lit-labs/signals": {
+   "v": "0.3.0"
   },
   "@lit-labs/ssr": {
    "v": "4.1.0"
@@ -28,11 +37,32 @@
   "@lit/task": {
    "v": "1.0.3"
   },
+  "@modelcontextprotocol/client": {
+   "v": "2.6.0"
+  },
   "@modelcontextprotocol/sdk": {
    "v": "1.32.3"
   },
+  "@modelcontextprotocol/server": {
+   "v": "2.6.0"
+  },
+  "@nestjs/core": {
+   "v": "12.7.6"
+  },
+  "@openai/agents": {
+   "v": "0.25.0"
+  },
+  "@openai/codex": {
+   "v": "0.180.0"
+  },
   "@playwright/test": {
    "v": "1.66.1"
+  },
+  "@shopify/flash-list": {
+   "v": "2.3.3"
+  },
+  "@sveltejs/kit": {
+   "v": "3.7.0"
   },
   "@tanstack/react-query": {
    "v": "5.108.9"
@@ -44,13 +74,22 @@
    "v": "1.0.1"
   },
   "ai": {
-   "v": "7.1.16"
+   "v": "7.1.20"
+  },
+  "astro": {
+   "v": "7.5.3"
+  },
+  "babel-plugin-react-compiler": {
+   "v": "1.0.0"
   },
   "better-auth": {
-   "v": "1.7.31"
+   "v": "1.7.32"
   },
   "date-fns": {
    "v": "4.4.0"
+  },
+  "dompurify": {
+   "v": "3.5.2"
   },
   "drizzle-orm": {
    "v": "0.45.4"
@@ -59,7 +98,7 @@
    "v": "10.17.0"
   },
   "expo": {
-   "v": "58.1.4"
+   "v": "58.1.5"
   },
   "expo-constants": {
    "v": "58.0.16"
@@ -68,22 +107,31 @@
    "v": "58.1.12"
   },
   "expo-router": {
-   "v": "58.1.1"
+   "v": "58.1.2"
   },
   "expo-updates": {
-   "v": "58.0.24"
+   "v": "58.0.25"
   },
   "express": {
    "v": "5.3.0"
   },
+  "fastify": {
+   "v": "5.12.10"
+  },
   "hono": {
-   "v": "5.0.4"
+   "v": "5.0.5"
+  },
+  "jotai": {
+   "v": "3.1.1"
   },
   "langchain": {
-   "v": "1.6.13"
+   "v": "1.6.14"
   },
   "lit": {
    "v": "3.3.3"
+  },
+  "motion": {
+   "v": "15.0.3"
   },
   "next": {
    "v": "16.5.3"
@@ -91,14 +139,17 @@
   "next-auth": {
    "v": "4.24.15"
   },
+  "npm": {
+   "v": "12.2.3"
+  },
   "openai": {
-   "v": "7.80.0"
+   "v": "7.82.1"
   },
   "playwright": {
    "v": "1.66.1"
   },
   "prisma": {
-   "v": "8.0.0-rc.45"
+   "v": "8.0.1"
   },
   "react": {
    "v": "19.3.1"
@@ -109,11 +160,20 @@
   "react-native": {
    "v": "0.89.1"
   },
+  "react-native-reanimated": {
+   "v": "4.9.0"
+  },
   "react-native-safe-area-context": {
    "v": "5.11.1"
   },
+  "react-router": {
+   "v": "8.5.5"
+  },
   "rxjs": {
    "v": "7.8.2"
+  },
+  "storybook": {
+   "v": "11.1.0"
   },
   "tailwindcss": {
    "v": "4.3.5"
@@ -122,16 +182,19 @@
    "v": "7.1.2"
   },
   "vite": {
-   "v": "8.4.5"
+   "v": "8.4.6"
   },
   "vitest": {
    "v": "5.1.2"
+  },
+  "web-vitals": {
+   "v": "6.2.3"
   },
   "zod": {
    "v": "4.6.7"
   },
   "zustand": {
-   "v": "5.1.0"
+   "v": "5.1.1"
   }
  }
 }

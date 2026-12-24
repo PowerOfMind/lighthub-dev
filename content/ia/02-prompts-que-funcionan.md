@@ -12,7 +12,7 @@ Comprobación: cómo verificar que funciona (comando o pasos).
 ```
 
 ## Qué mejora el resultado
-- **Versiones explícitas** (`React 19`, `Angular 22`, `Node 22`).
+- **Versiones explícitas** (`React 19`, `Angular 22`, `Node 26`).
 - **Criterio de "hecho"**: "pasa `npm test`", "no hay errores en consola".
 - **El error completo**, no la paráfrasis: mensaje, stack y la línea de código.
 - **Ejemplo de entrada y salida** cuando el formato importa.
@@ -32,7 +32,7 @@ Comprobación: cómo verificar que funciona (comando o pasos).
 
 === esquema
 # Plantilla
-- Contexto — versiones y stack (Lit 3, Node 22).
+- Contexto — versiones y stack (Lit 3, Node 26).
 - Objetivo — una sola cosa concreta.
 - Restricciones — qué no tocar y qué no añadir.
 - Comprobación — cómo saber que funciona.

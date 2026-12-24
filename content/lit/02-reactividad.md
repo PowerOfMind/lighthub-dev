@@ -7,7 +7,7 @@ pkgs: lit
 - `@property()` / `static properties`: API de entrada del componente.
 - `@state()`: estado interno, sin atributo, privado.
 
-Opciones de `@property`: `attribute` (nombre o `false`), `type`, `converter`, `reflect`, `hasChanged` (por defecto `!==`), `noAccessor`, `state`.
+Opciones de `@property`: `attribute` (nombre o `false`), `type`, `converter`, `reflect`, `hasChanged` (por defecto `!==`), `noAccessor`, `state`, `useDefault` (Lit 3.3: el valor inicial no se refleja como atributo).
 
 ## Flujo
 setter → `requestUpdate()` → compara con `hasChanged` → si cambió, **actualización asíncrona agrupada (microtask)** → `update()` → `render()`.

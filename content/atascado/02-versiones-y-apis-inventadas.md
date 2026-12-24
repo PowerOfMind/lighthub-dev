@@ -14,7 +14,7 @@ El modelo aprende de código de **muchas versiones a la vez**. Mezcla `react-rou
 - Ejemplos que usan `lit-element`, `componentWillMount`, `getServerSideProps` en un proyecto que no lo soporta.
 
 ## Qué hacer
-1. Dile la versión **y** el paradigma: "Next 15 App Router", "Angular standalone con signals".
+1. Dile la versión **y** el paradigma: "Next 16 App Router", "Angular standalone con signals".
 2. Pega el fragmento de doc o el `.d.ts` real: `node_modules/<pkg>/dist/*.d.ts` es la verdad de tu versión.
 3. `npm ls <pkg>` para ver qué versión está realmente instalada (puede haber dos).
 4. Lee la guía de migración de la última versión mayor.
@@ -37,7 +37,7 @@ npm view lit dist-tags
 - Mezcla de versiones — el modelo vio React Router v5 y v7 a la vez.
 - Paradigma antiguo — NgModules, pages/, componentes de clase.
 # Soluciones
-- Decir versión y paradigma — "Next 15 App Router".
+- Decir versión y paradigma — "Next 16 App Router".
 - .d.ts real — node_modules/<pkg>/dist/*.d.ts es la verdad.
 - npm ls — qué versión está instalada de verdad.
 === test

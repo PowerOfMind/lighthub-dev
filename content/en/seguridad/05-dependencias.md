@@ -16,7 +16,7 @@ Warning signs: created days ago, few downloads, no repository, a name almost ide
 - **Fewer dependencies**: if it is 10 lines, write it.
 - Commit the lockfile; `npm ci` in CI.
 - `npm audit` (or `osv-scanner`) and Dependabot/Renovate with review.
-- `npm install --ignore-scripts` for new packages, and check which scripts they have.
+- **npm 12** blocks dependency install scripts by default: review and approve only the ones you need with `npm install-scripts approve`. On npm 11 or earlier, use `npm install --ignore-scripts` for new packages.
 - Pin critical versions; avoid `latest` and wide ranges in production.
 - For CDNs: use `integrity` (SRI) and an exact version.
 - Turn on 2FA on your npm/GitHub account; publish with *provenance*.
@@ -34,7 +34,7 @@ Agents also install packages and run scripts. Configure them to **ask for confir
 # Defence
 - npm view — does it exist, created when, repository.
 - Fewer dependencies — if it is 10 lines, write it.
-- --ignore-scripts — and check postinstall.
+- Install scripts — blocked by default in npm 12; before that, --ignore-scripts.
 === test
 ? What is slopsquatting?
 * Registering a malicious package under a name the AI tends to invent

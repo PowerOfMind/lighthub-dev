@@ -13,6 +13,7 @@ python tools/check_updates.py   # comprueba versiones npm y fuentes oficiales
 Cada página tiene pestañas: **Lección** (Markdown), **Esquema**, **Test** y **Pruébalo** (código editable que se ejecuta en un iframe aislado). Se escriben en el mismo `.md` tras marcadores `=== esquema`, `=== test`, `=== prueba` (formato en cualquier página de `content/lit/`).
 Idiomas: español en la raíz y otros en `content/<lang>/<seccion>/` con el **mismo nombre de fichero**; el selector solo enlaza a traducciones que existen. Añadir un idioma: entrada en `LANGS` y `T` de `build.py`.
 `content/<seccion>/<NN-slug>.md` con cabecera `title`, `desc`, `pkgs` (paquetes npm cuya versión se muestra y vigila) y `updated` (opcional). Callouts: `> [!TIP]`, `[!WARN]`, `[!AI]`, `[!SEC]`, `[!NOTE]`. Enlaces internos: `(@/seccion/slug)`; el build falla si alguno está roto.
+Cada sección (salvo `atascado`) abre con `00-novedades.md`: qué ha cambiado, qué se rompe y si compensa actualizar. Es lo que hay que revisar cuando el vigilante abre una incidencia; `novedades.html` las enlaza todas.
 Las secciones se declaran en `T` de `build.py` para cada idioma; el nombre del sitio, en `SITE`.
 
 ## Cómo se mantiene al día

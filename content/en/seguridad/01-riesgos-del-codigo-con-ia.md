@@ -29,7 +29,7 @@ Generated code **compiles and looks right**. That is exactly the risk: the AI op
 > "Review this endpoint like a pentester: list possible unauthorised access." Useful as a second opinion. It does not replace real tests or a human review of auth and payments.
 
 > [!SEC] Reference framework
-> **OWASP Top 10** (web apps) and **OWASP Top 10 for LLMs** (if your app calls models) are the lists to walk through. Next: [secrets](@/seguridad/secretos), [auth and data](@/seguridad/auth-y-datos), [checklist](@/seguridad/checklist).
+> **OWASP Top 10:2025** (web apps) and **OWASP Top 10 for LLMs** (if your app calls models) are the lists to walk through. Next: [secrets](@/seguridad/secretos), [auth and data](@/seguridad/auth-y-datos), [checklist](@/seguridad/checklist).
 
 === esquema
 # Typical failures

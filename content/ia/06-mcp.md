@@ -1,7 +1,7 @@
 ---
 title: MCP: conectar herramientas
 desc: MCP para conectar agentes con herramientas y datos externos, con instrucciones de instalación y criterios para evaluar coste y seguridad.
-pkgs: "@modelcontextprotocol/sdk"
+pkgs: "@modelcontextprotocol/server", "@modelcontextprotocol/client"
 ---
 **MCP** (Model Context Protocol) es un estándar abierto para que un agente use herramientas y datos externos (GitHub, bases de datos, navegador, calendario) con una interfaz común. Un servidor MCP expone *herramientas*, *recursos* y *prompts*.
 
@@ -17,7 +17,7 @@ claude mcp list
 
 ## Cuándo no
 - Si hay una CLI fiable (`gh`, `psql`), el agente la usa con menos coste de contexto que un servidor con 30 herramientas.
-- Cada herramienta descrita ocupa contexto. Activa solo las que usas.
+- Las herramientas ocupan contexto: Claude Code difiere sus definiciones y carga solo los nombres, pero otros clientes las cargan enteras. Activa solo las que usas.
 
 > [!SEC] Un servidor MCP es código que ejecutas
 > - Instala solo servidores de autores que conoces; revisa qué permisos pide.
@@ -27,6 +27,28 @@ claude mcp list
 
 ## Crear el tuyo
 SDK oficial en TypeScript y Python. Define cada herramienta con nombre claro, descripción de cuándo usarla y esquema de entrada validado.
+
+```bash
+npm install @modelcontextprotocol/server zod
+```
+```ts
+import { McpServer } from '@modelcontextprotocol/server';
+import { StdioServerTransport } from '@modelcontextprotocol/server/stdio';
+import * as z from 'zod/v4';
+
+const server = new McpServer({ name: 'saludos', version: '1.0.0' });
+server.registerTool('greet', {
+  description: 'Saluda a una persona por su nombre',
+  inputSchema: z.object({ name: z.string() }),
+}, async ({ name }) => ({ content: [{ type: 'text', text: `Hola, ${name}!` }] }));
+
+await server.connect(new StdioServerTransport());
+```
+
+> [!WARN] El paquete ha cambiado
+> Desde el SDK v2 (27 de julio de 2026) TypeScript usa `@modelcontextprotocol/server` y `@modelcontextprotocol/client`. El antiguo `@modelcontextprotocol/sdk` (v1) solo recibe correcciones durante al menos seis meses desde entonces, y es el que casi todas las IA escribirán. Más en [novedades de IA](@/ia/novedades).
+
+Fuente: [SDK de TypeScript](https://github.com/modelcontextprotocol/typescript-sdk).
 
 === esquema
 # Qué es

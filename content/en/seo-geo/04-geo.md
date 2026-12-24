@@ -11,8 +11,11 @@ desc: GEO helps site owners make content useful to AI search. Explore crawlable 
 4. **Citable facts.** Figures with sources, clear definitions, dates, tables. Vague claims do not get cited.
 5. **Visible authorship and date.** Trust signals (E-E-A-T): who writes, when it was updated, sources.
 6. **Structured data** consistent with the content.
-7. **External mentions**: being cited or linked by reliable sites matters.
+7. **Genuine external mentions**: being cited by reliable sites helps; manufacturing them does not.
 8. **Update** what expires (versions, prices) and show the review date.
+
+> [!NOTE] What Google says
+> Since May 2026 it has an [official guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide): for its AI answers you do not need to chunk text, rewrite it for models, chase mentions or use special markup. Points 3 and 6 help readers and rich results; they are not a trick for AI Overviews. Summary in [what is new in SEO](@/seo-geo/novedades).
 
 ## Controlling bots
 `robots.txt` can tell training bots from search bots. Example agents: `GPTBot` (OpenAI training), `OAI-SearchBot` (search), `ClaudeBot`, `PerplexityBot`, `Google-Extended` (Gemini usage control). Blocking the training bot does not have to remove you from search results. Check current names in each company's docs.
@@ -24,7 +27,7 @@ Allow: /
 ```
 
 ## `llms.txt`
-A proposed Markdown file at the site root that summarises the site and links the key pages for models. It is cheap to generate (this site does it). **There is no solid evidence it improves citations**, and the big search engines have not adopted it as a standard: treat it as an extra, not a strategy.
+A proposed Markdown file at the site root that summarises the site and links the key pages for models. It is cheap to generate (this site does it). **There is no solid evidence it improves citations**, and Google says outright that its search ignores it: treat it as an extra, not a strategy.
 
 ## What to avoid
 - Promising to "rank in ChatGPT" with tricks. There is no trick.

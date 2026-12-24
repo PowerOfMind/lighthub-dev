@@ -6,7 +6,7 @@ pkgs: hono, express, drizzle-orm, prisma, "better-auth", "next-auth"
 | Need | Default | Alternative |
 |---|---|---|
 | Minimal API on Node/edge | **Hono** | Express (very widespread), Fastify |
-| Full-stack framework | **Next.js**, SvelteKit, Nuxt, Remix/React Router | Astro (content) |
+| Full-stack framework | **Next.js**, SvelteKit, Nuxt, React Router | Astro (content) |
 | Structured backend (Angular style) | **NestJS** | Fastify + your own modules |
 | Relational database | **PostgreSQL** | SQLite (Turso/D1) for small projects |
 | ORM / typed queries | **Drizzle** | Prisma, Kysely |
@@ -30,7 +30,7 @@ pkgs: hono, express, drizzle-orm, prisma, "better-auth", "next-auth"
 ## Design rules
 - Start with **one** database and one server; split when it hurts.
 - Validate inputs on the server (see [Security](@/seguridad/auth-y-datos)).
-- Versioned migrations (`drizzle-kit`, `prisma migrate`), never manual changes in production.
+- Versioned migrations (`drizzle-kit`, `prisma migrate` in Prisma 7), never manual changes in production.
 - Watch costs: spending limits and alerts at every provider.
 
 > [!AI] With AI

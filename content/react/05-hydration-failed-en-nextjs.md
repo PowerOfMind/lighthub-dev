@@ -31,7 +31,7 @@ export default function ZonaHoraria() {
 ```
 3. Corrige el anidamiento HTML y evita condiciones basadas en `window` durante el render inicial.
 
-También puedes usar `next/dynamic` con `{ ssr: false }` para contenido exclusivo del cliente. `suppressHydrationWarning={true}` es una salida de emergencia: solo afecta a un nivel y React no intenta corregir el texto.
+También puedes usar `next/dynamic` con `{ ssr: false }` para contenido exclusivo del cliente. Con React 19.3 hay una vía directa: llama a `use(browser())` (`browser` se importa de `react-dom`) dentro de un `<Suspense>` y ese componente no se renderiza en el servidor. `suppressHydrationWarning={true}` es una salida de emergencia: solo afecta a un nivel y React no intenta corregir el texto.
 
 ## Cómo comprobar que está arreglado
 Recarga la página directamente y comprueba la consola y la salida inicial. Repite sin extensiones y en una build de producción.

@@ -9,8 +9,10 @@ ESM uses `import` and `export`; CommonJS uses `require` and `module.exports`. Th
 ## Loading and Vite
 `import('./module.js')` returns a promise and supports on-demand loading. Vite serves modules during development and produces a production build; check the project's scripts and configuration.
 
+Since Vite 8, bundling is done by Rolldown (instead of Rollup) and transforms by Oxc (instead of esbuild): the `esbuild` and `optimizeDeps.esbuildOptions` options are deprecated.
+
 ## TypeScript
-`moduleResolution` should match the runtime: `bundler` for a compatible bundler; `node16` or `nodenext` for the corresponding Node modes. Also check `module`, file extensions and the package `type` field.
+`moduleResolution: node` was deprecated in TypeScript 6 and is gone in 7. `moduleResolution` should match the runtime: `bundler` for a compatible bundler; `node16` or `nodenext` for the corresponding Node modes. Also check `module`, file extensions and the package `type` field.
 
 ## Quick decisions
 | Question | Answer |

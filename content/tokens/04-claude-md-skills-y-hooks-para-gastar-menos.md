@@ -17,7 +17,7 @@ docs/ — decisiones y guías
 Coloca el procedimiento detallado de una tarea especializada en una skill. Así el contexto base conserva solo lo necesario para orientarse.
 
 ## Filtra sin ocultar fallos
-Un hook puede preprocesar datos antes de que Claude los vea. La documentación describe un hook `PreToolUse` para Bash que filtra con `grep` la salida de `npm test`, `pytest` o `go test` y conserva los fallos; consulta el ejemplo oficial y comprueba tus hooks con `/hooks`.
+Un hook puede preprocesar datos antes de que Claude los vea. La documentación describe un hook `PreToolUse` para Bash que recorta la salida de `npm test`, `pytest` o `go test` a sus últimas 100 líneas; consulta el ejemplo oficial y comprueba tus hooks con `/hooks`.
 
 > [!WARN] Conserva el diagnóstico
 > Comprueba que el filtro no oculte errores relevantes ni haga parecer correcta una prueba que ha fallado. Conserva acceso a la salida completa cuando necesites investigar.

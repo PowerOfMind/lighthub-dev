@@ -9,8 +9,10 @@ En App Router, páginas y layouts son Server Components por defecto. Usa `"use c
 ## Rutas y estados
 `app/page.tsx` define una página; carpetas y segmentos `[id]` definen rutas. `layout.tsx` comparte interfaz, `loading.tsx` muestra espera y `error.tsx` gestiona errores del segmento como Client Component.
 
+El fichero `middleware.ts` pasó a llamarse `proxy.ts` en Next.js 16, con la función exportada `proxy`. Úsalo para redirigir, no como única barrera de permisos.
+
 ## Datos e hidratación
-Obtén datos en un Server Component asíncrono y comprueba los errores. La caché y sus valores predeterminados dependen de la versión y configuración: consulta la documentación de tu versión. Para evitar errores de hidratación, el primer render cliente debe coincidir con el HTML del servidor; evita fechas aleatorias o `window` en ese render.
+Obtén datos en un Server Component asíncrono y comprueba los errores. En Next.js 16, con `cacheComponents: true`, nada se cachea salvo que lo pidas: marca la función o el componente con `'use cache'` y su duración con `cacheLife`, y envuelve en `<Suspense>` lo que deba leerse en cada petición. `params`, `searchParams`, `cookies()` y `headers()` son asíncronos: usa `await`. Para evitar errores de hidratación, el primer render cliente debe coincidir con el HTML del servidor; evita fechas aleatorias o `window` en ese render.
 
 ## Decisiones rápidas
 | Pregunta | Respuesta |

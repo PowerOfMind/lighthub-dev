@@ -16,15 +16,16 @@ pkgs: expo, react-native
 ## Arreglo
 1. Comprueba la compatibilidad en [React Native Directory](https://reactnative.directory).
 2. Si no es compatible, abre una incidencia o busca una alternativa mantenida.
-3. Como medida temporal, solo si tu versión aún lo permite, desactiva la Nueva Arquitectura: en Android, establece `newArchEnabled=false` en `android/gradle.properties`; en iOS, ejecuta `RCT_NEW_ARCH_ENABLED=0 bundle exec pod install`. La capa de interoperabilidad se eliminará en el futuro.
+3. No busques cómo desactivarla: desde **React Native 0.82** y **Expo SDK 55** la Nueva Arquitectura está siempre activa y `newArchEnabled=false` ya no tiene efecto. Solo si sigues en Expo SDK 54 o anterior puedes poner `newArchEnabled` a `false` para ganar tiempo, y tendrás que migrar antes de subir a SDK 55.
+4. Ejecuta `npx expo-doctor@latest`: contrasta tus dependencias con React Native Directory y te dice cuáles no están probadas o mantenidas.
 
 > [!NOTE] Comprueba tu versión
-> Esta opción procede de un blog de octubre de 2024 y puede no funcionar en versiones recientes. Con generación nativa continua (prebuild), `android/gradle.properties` se regenera; revisa la configuración del proyecto.
+> Si una IA o un blog te propone `newArchEnabled=false` o `RCT_NEW_ARCH_ENABLED=0`, es un consejo anterior a octubre de 2025. Mira tu versión con `npm ls react-native expo` antes de aplicarlo.
 
 ## Cómo comprobar que está arreglado
 Repite el flujo afectado en la plataforma correspondiente y comprueba el resultado.
 
-Fuente: [React Native](https://reactnative.dev/blog/2024/10/23/the-new-architecture-is-here).
+Fuente: [Nueva Arquitectura en Expo](https://docs.expo.dev/guides/new-architecture/) y [React Native 0.82](https://reactnative.dev/blog/2025/10/08/react-native-0.82).
 
 === esquema
 # Proceso
@@ -47,8 +48,8 @@ Fuente: [React Native](https://reactnative.dev/blog/2024/10/23/the-new-architect
 - Suponer que la capa cubre todas sus funciones
 - Eliminar todos los permisos nativos
 ! Busca una solución mantenida.
-? ¿Cuándo puede probarse la desactivación temporal?
-* Si la versión todavía la admite
-- En cualquier versión sin comprobar
-- Solo cambiando un mensaje de permisos
-! Comprueba la versión y la generación nativa.
+? ¿Se puede desactivar la Nueva Arquitectura en Expo SDK 55 o posterior?
+* No, está siempre activa
+- Sí, con newArchEnabled=false
+- Sí, pero solo en Android
+! React Native 0.82 y Expo SDK 55 eliminaron la opción.

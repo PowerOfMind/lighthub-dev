@@ -25,7 +25,7 @@ npx expo install expo-notifications expo-constants
 3. Configure Firebase Cloud Messaging for Android and an APNs key for iOS using Expo's guides. Manage credentials with `eas credentials` and create a new development build.
 4. Install the build on a supported device, obtain a token and send a test with Expo's notifications tool. Inspect tickets and receipts if sending or delivery fails.
 > [!NOTE] Check your version
-> Remote push notifications are unavailable in Expo Go on Android from SDK 53; local notifications still work. Use a development build.
+> Remote push notifications are unavailable in Expo Go on Android from SDK 53 (since SDK 55 trying to use them throws instead of warning); local notifications still work. Use a development build.
 ### Push errors
 Inspect the `details` property of the ticket or receipt.
 

@@ -9,7 +9,7 @@ Los datos estructurados describen la página en un formato que las máquinas lee
 |---|---|
 | Artículo / guía | `Article`, `TechArticle` |
 | Migas de pan | `BreadcrumbList` |
-| Preguntas y respuestas | `FAQPage` (los rich results de FAQ están muy limitados en Google, pero sigue aportando estructura) |
+| Preguntas y respuestas | `FAQPage` (Google dejó de mostrar los resultados enriquecidos de FAQ en mayo de 2026: no lo añadas esperando visibilidad ahí) |
 | Organización / sitio | `Organization`, `WebSite` |
 | Producto | `Product` + `Offer` + `AggregateRating` |
 | Receta, evento, vídeo | `Recipe`, `Event`, `VideoObject` |

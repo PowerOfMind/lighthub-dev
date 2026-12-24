@@ -30,6 +30,7 @@ Para datos de servidor usa **TanStack Query** (o la carga de datos de tu framewo
 - `ref` como prop normal (sin `forwardRef` en componentes nuevos).
 - **Custom elements** soportados de forma nativa (propiedades y eventos).
 - **Server Components** y Server Actions (en frameworks como Next); el **React Compiler** memoriza automáticamente cuando está activado.
+- Después llegaron `<Activity>` y `useEffectEvent` (19.2) y `<ViewTransition>`, refs en `Fragment` y `browser()` (19.3). Ver [novedades de React y Next.js](@/react/novedades).
 
 ## Errores que se repiten
 | Síntoma | Causa |

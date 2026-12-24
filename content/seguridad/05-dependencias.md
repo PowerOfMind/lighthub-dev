@@ -16,7 +16,7 @@ Señales de alarma: creado hace días, pocas descargas, sin repositorio, nombre 
 - **Menos dependencias**: si son 10 líneas, escríbelas.
 - Commitea el lockfile; `npm ci` en CI.
 - `npm audit` (o `osv-scanner`) y Dependabot/Renovate con revisión.
-- `npm install --ignore-scripts` para paquetes nuevos y revisa qué scripts tienen.
+- **npm 12** bloquea por defecto los scripts de instalación de las dependencias: revisa y aprueba solo los necesarios con `npm install-scripts approve`. Con npm 11 o anterior, usa `npm install --ignore-scripts` para paquetes nuevos.
 - Fija versiones críticas; evita `latest` y rangos amplios en producción.
 - Para CDN: usa `integrity` (SRI) y versión exacta.
 - Activa 2FA en tu cuenta de npm/GitHub; publica con *provenance*.
@@ -34,7 +34,7 @@ Los agentes también instalan paquetes y ejecutan scripts. Configura que **pidan
 # Defensa
 - npm view — existe, creado cuándo, repositorio.
 - Menos dependencias — si son 10 líneas, escríbelas.
-- --ignore-scripts — y revisar postinstall.
+- Scripts de instalación — bloqueados por defecto en npm 12; antes, --ignore-scripts.
 === test
 ? ¿Qué es el slopsquatting?
 * Registrar un paquete malicioso con un nombre que la IA suele inventar

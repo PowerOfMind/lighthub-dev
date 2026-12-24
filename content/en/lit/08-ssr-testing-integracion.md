@@ -4,14 +4,14 @@ desc: Lit testing and integration covers browser tests, server rendering, React 
 pkgs: lit, "@lit/react", "@lit-labs/ssr", "@web/test-runner"
 ---
 ## Testing
-In a real browser: Web Test Runner (+ `@open-wc/testing`, `fixture`) or Playwright. Always `await el.updateComplete` before assertions.
+In a real browser: Web Test Runner 1.x, which requires Node 22 or later (+ `@open-wc/testing`, `fixture`) or Playwright. Always `await el.updateComplete` before assertions.
 ```ts
 const el = await fixture<MyEl>(html`<my-el name="Ana"></my-el>`);
 expect(el.shadowRoot!.textContent).to.contain('Ana');
 ```
 
 ## SSR (`@lit-labs/ssr`, experimental)
-It generates HTML with **Declarative Shadow DOM** and hydrates on the client (`@lit-labs/ssr-client`). Only `willUpdate` and `render` run. Integrations: Eleventy, Astro, Next (pages), Nuxt.
+It generates HTML with **Declarative Shadow DOM** and hydrates on the client (`@lit-labs/ssr-client`). Only `willUpdate` and `render` run. Integrations: Eleventy, Astro, Next (pages), Nuxt. Declarative Shadow DOM is now Baseline "widely available" (August 2026): no polyfill needed in current browsers.
 
 ## In React
 ```tsx

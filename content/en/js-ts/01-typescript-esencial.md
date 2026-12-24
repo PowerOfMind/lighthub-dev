@@ -30,6 +30,7 @@ function f(r: Res) { if (r.ok) r.data; else r.error; }   // TS narrows the type
 | `Object is possibly 'undefined'` | Check first, `?.`, `??`; avoid `!` unless certain |
 | `Type 'X' is not assignable to 'Y'` | Review the shape; do not silence it with `as any` |
 | `Cannot find module` | `moduleResolution`, paths, or missing `@types/...` |
+| `Cannot find name 'process'` after upgrading | Since TypeScript 6 `types` is empty: add `"types": ["node"]` |
 | `Property does not exist on type` | The type is too wide: narrow it |
 | Works in the editor, fails in build | Different TS versions; use the project's |
 
@@ -40,7 +41,7 @@ function f(r: Res) { if (r.ok) r.data; else r.error; }   // TS narrows the type
 ```
 
 > [!NOTE] TypeScript 7
-> The 7.x line is the compiler rewritten in native code (much faster). If you migrate, check the release notes: some old `tsconfig` options have been removed or changed. The language and the types on this page do not change.
+> The 7.x line is the compiler rewritten in native code (much faster). TypeScript 6 changed defaults (`strict: true`, `types: []`, `rootDir: "."`) and deprecated `moduleResolution: node`, `baseUrl` and `target: es5`; TypeScript 7 no longer accepts them. Go through 6 first and fix its warnings. Details in [what is new in JS and TS](@/js-ts/novedades).
 
 > [!AI] Dangerous shortcuts
 > Faced with a type error, the AI often adds `as any` or `// @ts-ignore`. Ask it to understand the real type instead of silencing it.

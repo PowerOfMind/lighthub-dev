@@ -8,6 +8,7 @@ desc: JavaScript moderno para reducir dependencias y evitar errores comunes, con
 | lodash `cloneDeep` | `structuredClone(obj)` |
 | lodash `groupBy` | `Object.groupBy(arr, fn)` / `Map.groupBy` |
 | lodash `last`, `at` | `arr.at(-1)` |
+| `if (!m.has(k)) m.set(k, v)` | `m.getOrInsert(k, v)` (Baseline desde febrero de 2026) |
 | Copiar y ordenar sin mutar | `toSorted()`, `toReversed()`, `with()`, `toSpliced()` |
 | `Array.from(new Set(a))` | `[...new Set(a)]` |
 | axios básico | `fetch` |
@@ -38,7 +39,7 @@ const copia = structuredClone(estado);
 | `this` en callbacks | Usa arrow functions o `.bind` |
 
 ## Fechas e internacionalización
-`Intl.DateTimeFormat`, `Intl.NumberFormat`, `Intl.RelativeTimeFormat` formatean sin librerías. **Temporal** es la API moderna de fechas: está llegando a los navegadores; comprueba soporte en caniuse y usa un polyfill si lo necesitas.
+`Intl.DateTimeFormat`, `Intl.NumberFormat`, `Intl.RelativeTimeFormat` formatean sin librerías. **Temporal** es la API moderna de fechas: desde el 14 de diciembre de 2026 está en las últimas versiones de los principales navegadores (Baseline «recién disponible») y viene activada en Node 26. Si das soporte a navegadores más antiguos, añade un polyfill.
 
 ## Módulos
 `import`/`export` nativos, `import()` dinámico para cargar bajo demanda, `import.meta.url`. Mira la sección de dependencias en [Dependencias que no cuadran](@/atascado/dependencias) para ESM vs CJS.

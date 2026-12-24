@@ -8,6 +8,7 @@ desc: Modern JavaScript offers native alternatives to common libraries. Review u
 | lodash `cloneDeep` | `structuredClone(obj)` |
 | lodash `groupBy` | `Object.groupBy(arr, fn)` / `Map.groupBy` |
 | lodash `last`, `at` | `arr.at(-1)` |
+| `if (!m.has(k)) m.set(k, v)` | `m.getOrInsert(k, v)` (Baseline since February 2026) |
 | Copy and sort without mutating | `toSorted()`, `toReversed()`, `with()`, `toSpliced()` |
 | `Array.from(new Set(a))` | `[...new Set(a)]` |
 | basic axios | `fetch` |
@@ -38,7 +39,7 @@ const copy = structuredClone(state);
 | `this` in callbacks | Use arrow functions or `.bind` |
 
 ## Dates and internationalisation
-`Intl.DateTimeFormat`, `Intl.NumberFormat`, `Intl.RelativeTimeFormat` format without libraries. **Temporal** is the modern date API: it is arriving in browsers; check support on caniuse and use a polyfill if you need it.
+`Intl.DateTimeFormat`, `Intl.NumberFormat`, `Intl.RelativeTimeFormat` format without libraries. **Temporal** is the modern date API: since 14 December 2026 it is in the latest versions of the major browsers (Baseline "newly available") and it is enabled in Node 26. If you support older browsers, add a polyfill.
 
 ## Modules
 Native `import`/`export`, dynamic `import()` to load on demand, `import.meta.url`. See [Dependencies that do not add up](@/atascado/dependencias) for ESM vs CJS.

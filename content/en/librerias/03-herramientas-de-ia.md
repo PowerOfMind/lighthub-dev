@@ -1,14 +1,14 @@
 ---
 title: SDKs and tools for AI apps
 desc: AI app tools support model calls, streaming, retrieval and evaluation. Compare SDKs and libraries with practical production guidance.
-pkgs: "@anthropic-ai/sdk", openai, ai, "@modelcontextprotocol/sdk", langchain
+pkgs: "@anthropic-ai/sdk", openai, ai, "@modelcontextprotocol/server", "@modelcontextprotocol/client", langchain
 ---
 | Need | Option |
 |---|---|
 | Call a model | The provider's official SDK (`@anthropic-ai/sdk`, `openai`, `@google/genai`) |
 | A common layer across providers, streaming and chat UI | **Vercel AI SDK** (`ai`) |
 | Agents with tools | The provider's agent SDK, or your own loop (see [Building agents](@/ia/agentes)) |
-| Connect external tools | **MCP** (`@modelcontextprotocol/sdk`) |
+| Connect external tools | **MCP** (`@modelcontextprotocol/server` · `@modelcontextprotocol/client`) |
 | Structured output (validated JSON) | Zod schema + the provider's structured/tool-use mode |
 | Embeddings + semantic search | Postgres + **pgvector**, or Qdrant/Pinecone |
 | Complex orchestration | LangGraph; check whether a simple loop is enough |

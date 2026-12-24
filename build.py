@@ -29,6 +29,7 @@ T = {
         hero="Guías cortas con código listo para copiar y pasos para resolver fallos comunes.",
         see_all="Ver los {n} →", foot="contenido estático, revisado cada semana contra la documentación oficial.",
         newt="Novedades vigiladas", newl="Último dato de cada fuente oficial, comprobado el {d}. Un flujo semanal compara y abre una incidencia si algo cambia.",
+        newg="Qué ha cambiado, por tecnología", news2="Fuentes oficiales vigiladas",
         src="Fuente", last="Último dato", md="Versión en Markdown", nf="Página no encontrada", nfp="Esa página no existe o ha cambiado de sitio.",
         callouts={"TIP": "Truco", "WARN": "Cuidado", "AI": "Con IA", "SEC": "Seguridad", "NOTE": "Nota"},
         homed="Guías breves de Lit, JS/TS, React, Angular, React Native y Expo, IA, ahorro de tokens, seguridad y SEO/GEO.",
@@ -51,6 +52,7 @@ T = {
         hero="Short guides with copy-ready code and steps to fix common problems.",
         see_all="See all {n} →", foot="static content, checked weekly against the official documentation.",
         newt="Watched sources", newl="Latest item from each official source, checked on {d}. A weekly job compares them and opens an issue when something changes.",
+        newg="What has changed, by technology", news2="Watched official sources",
         src="Source", last="Latest item", md="Markdown version", nf="Page not found", nfp="That page does not exist or has moved.",
         callouts={"TIP": "Tip", "WARN": "Careful", "AI": "With AI", "SEC": "Security", "NOTE": "Note"},
         homed="Short guides on Lit, JS/TS, React, Angular, React Native and Expo, AI, token savings, security and SEO/GEO.",
@@ -491,7 +493,9 @@ def novedades(lang, pages, vers, alts):
     src = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     rows = "".join(f"<tr><td><a href='{esc(v.get('url',''))}' rel='noopener' target='_blank'>{esc(k)}</a></td><td>{esc(v.get('ultimo','—'))}</td></tr>"
                    for k, v in src.get("fuentes", {}).items())
-    main = (f"<article class='lec'><header class='lec-hero'><div class='lec-kicker'>{SITE}</div><h1 class='lec-title'>{t['newt']}</h1><p class='lec-intro'>{t['newl'].format(d=esc(vers.get('checked','—')))}</p></header>"
+    guias = "".join(f"<li><a href='{base}{p['url']}'>{esc(p['title'])}</a>: {esc(p['desc'])}</li>" for p in pages if p["slug"] == "novedades")
+    main = (f"<article class='lec'><header class='lec-hero'><div class='lec-kicker'>{SITE}</div><h1 class='lec-title'>{t['newt']}</h1><p class='lec-intro'>{t['newl'].format(d=esc(src.get('checked') or vers.get('checked','—')))}</p></header>"
+            f"<h2>{t['newg']}</h2><ul>{guias}</ul><h2>{t['news2']}</h2>"
             f"<div class='tbl'><table><thead><tr><th>{t['src']}</th><th>{t['last']}</th></tr></thead><tbody>{rows}</tbody></table></div></article>")
     return shell(lang, pages, base, None, t["newt"], t["newt"], main, "novedades.html", alts)
 

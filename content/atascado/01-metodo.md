@@ -26,7 +26,7 @@ desc: Depuración con IA para salir de intentos repetidos, reproducir errores, c
 ## Pregunta que sí obtiene respuesta (humana o IA)
 ```text
 Quiero: <objetivo>
-Entorno: Node 22, Vite 7, Windows 11
+Entorno: Node 26, Vite 8, Windows 11
 Código mínimo: <20 líneas>
 Esperado: <...>  Obtenido: <error completo>
 Ya probé: <1>, <2>

@@ -16,15 +16,16 @@ pkgs: expo, react-native
 ## Fix
 1. Check compatibility in [React Native Directory](https://reactnative.directory).
 2. If the library is incompatible, open an issue or look for a maintained alternative.
-3. As a temporary measure, only if your version still supports it, disable the New Architecture: on Android, set `newArchEnabled=false` in `android/gradle.properties`; on iOS, run `RCT_NEW_ARCH_ENABLED=0 bundle exec pod install`. The interoperability layer will be removed in the future.
+3. Do not look for an off switch: since **React Native 0.82** and **Expo SDK 55** the New Architecture is always on and `newArchEnabled=false` no longer has any effect. Only on Expo SDK 54 or earlier can you set `newArchEnabled` to `false` to buy time, and you will have to migrate before moving to SDK 55.
+4. Run `npx expo-doctor@latest`: it checks your dependencies against React Native Directory and tells you which are untested or unmaintained.
 
 > [!NOTE] Check your version
-> This opt-out comes from an October 2024 blog post and may not work in recent versions. With continuous native generation (prebuild), `android/gradle.properties` is regenerated; check your project configuration.
+> If an AI or a blog suggests `newArchEnabled=false` or `RCT_NEW_ARCH_ENABLED=0`, that advice predates October 2025. Check your version with `npm ls react-native expo` before applying it.
 
 ## How to verify the fix
 Repeat the affected flow on the relevant platform and check the result.
 
-Source: [React Native](https://reactnative.dev/blog/2024/10/23/the-new-architecture-is-here).
+Source: [New Architecture in Expo](https://docs.expo.dev/guides/new-architecture/) and [React Native 0.82](https://reactnative.dev/blog/2025/10/08/react-native-0.82).
 
 === esquema
 # Workflow
@@ -47,8 +48,8 @@ Source: [React Native](https://reactnative.dev/blog/2024/10/23/the-new-architect
 - Assume the layer covers every feature
 - Remove all native permissions
 ! Look for a maintained solution.
-? When can temporary opt-out be tried?
-* When the version still supports it
-- In every version without checking
-- Only by changing a permission message
-! Check the version and native generation.
+? Can the New Architecture be disabled on Expo SDK 55 or later?
+* No, it is always on
+- Yes, with newArchEnabled=false
+- Yes, but only on Android
+! React Native 0.82 and Expo SDK 55 removed the option.

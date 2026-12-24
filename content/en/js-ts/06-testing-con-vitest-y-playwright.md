@@ -7,7 +7,7 @@ pkgs: vitest, @playwright/test, @testing-library/react
 Test rules and edge cases with Vitest; use React Testing Library for observable component behavior and Playwright for complete browser journeys. Prioritize failures that affect users.
 
 ## Mocks
-Mock external boundaries when needed, such as a request or clock, and reset mocks between tests. Do not mock the function whose logic you want to verify: that removes the signal from the test.
+Mock external boundaries when needed, such as a request or clock, and reset mocks between tests. Do not mock the function whose logic you want to verify: that removes the signal from the test. In Vitest 5 mock history is cleared before every test (`clearMocks: true` by default) and calling `vi.mock` outside the top level of the file throws.
 
 ## Reliable E2E
 Use role and name locators, isolated data and assertions that wait for the expected state. Avoid fixed delays and dependencies between tests. Inspect traces and failure causes before retrying or increasing timeouts.

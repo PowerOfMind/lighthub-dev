@@ -9,7 +9,7 @@ Structured data describes the page in a format machines read without interpretin
 |---|---|
 | Article / guide | `Article`, `TechArticle` |
 | Breadcrumbs | `BreadcrumbList` |
-| Questions and answers | `FAQPage` (FAQ rich results are very limited in Google, but it still adds structure) |
+| Questions and answers | `FAQPage` (Google stopped showing FAQ rich results in May 2026: do not add it expecting visibility there) |
 | Organisation / site | `Organization`, `WebSite` |
 | Product | `Product` + `Offer` + `AggregateRating` |
 | Recipe, event, video | `Recipe`, `Event`, `VideoObject` |

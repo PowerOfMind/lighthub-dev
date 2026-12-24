@@ -24,7 +24,7 @@ The **description** is what matters most: it decides when the skill activates. W
 | Piece | Purpose | Where (Claude Code) |
 |---|---|---|
 | Project map | Fixed repo context | `CLAUDE.md` |
-| Custom command | A `/my-command` shortcut with a prompt | `.claude/commands/` |
+| Custom command | A `/my-command` shortcut with a prompt | Now a skill: `.claude/skills/my-command/SKILL.md` (`.claude/commands/` still works) |
 | Subagent | Specialist with its own context | `.claude/agents/*.md` |
 | Hook | Code that **always** runs on an event (before/after a tool) | `settings.json` |
 | MCP | Connect external tools and data | see [MCP](@/ia/mcp) |
@@ -36,6 +36,8 @@ The **description** is what matters most: it decides when the skill activates. W
 - One skill, one task. If it does three things, they are three skills.
 - Instructions as checkable steps; include an example of the output.
 - No secrets in `SKILL.md`.
+- If it has side effects (deploying, sending), add `disable-model-invocation: true` to the header: it will only run when you type it.
+- Keep `SKILL.md` under 500 lines and move detail to supporting files.
 - Test it with 3 real requests and adjust the description until it activates on its own.
 
 === esquema

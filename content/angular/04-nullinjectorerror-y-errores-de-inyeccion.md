@@ -29,6 +29,8 @@ import {Injectable} from '@angular/core';
 @Injectable({providedIn: 'root'})
 export class UserService {}
 ```
+Desde Angular 22 puedes escribir `@Service()` (de `@angular/core`), que equivale a lo anterior. Solo admite `inject()`, no inyección por constructor; para `useClass` u otros ámbitos sigue usando `@Injectable`.
+
 3. Para un token o servicio de biblioteca, sigue su documentación y registra el proveedor en el inyector adecuado. En una aplicación standalone puede hacerse al arrancar:
 ```ts
 bootstrapApplication(AppComponent, {

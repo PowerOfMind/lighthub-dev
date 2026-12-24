@@ -7,7 +7,7 @@ pkgs: vitest, @playwright/test, @testing-library/react
 Prueba reglas y casos límite con Vitest; usa React Testing Library para comportamiento observable de componentes y Playwright para recorridos completos en navegador. Prioriza lo que puede fallar y afecta al usuario.
 
 ## Mocks
-Simula límites externos cuando sea necesario, por ejemplo una petición o un reloj, y restablece los mocks entre pruebas. No simules la función cuya lógica quieres verificar: perderías la señal de la prueba.
+Simula límites externos cuando sea necesario, por ejemplo una petición o un reloj, y restablece los mocks entre pruebas. No simules la función cuya lógica quieres verificar: perderías la señal de la prueba. En Vitest 5 el historial de los mocks se limpia antes de cada prueba (`clearMocks: true` por defecto) y `vi.mock` fuera del nivel superior del fichero lanza un error.
 
 ## E2E sin flakiness
 Usa localizadores por rol y nombre, datos aislados y aserciones que esperan el estado esperado. Evita tiempos fijos y dependencias entre pruebas. Investiga trazas y causa del fallo antes de repetir o ampliar timeouts.

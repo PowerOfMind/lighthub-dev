@@ -12,7 +12,7 @@ Check: how to verify it works (command or steps).
 ```
 
 ## What improves the result
-- **Explicit versions** (`React 19`, `Angular 22`, `Node 22`).
+- **Explicit versions** (`React 19`, `Angular 22`, `Node 26`).
 - **A "done" criterion**: "`npm test` passes", "no console errors".
 - **The full error**, not a paraphrase: message, stack and the line of code.
 - **An input/output example** when the format matters.
@@ -32,7 +32,7 @@ Check: how to verify it works (command or steps).
 
 === esquema
 # Template
-- Context — versions and stack (Lit 3, Node 22).
+- Context — versions and stack (Lit 3, Node 26).
 - Goal — one concrete thing.
 - Constraints — what not to touch and what not to add.
 - Check — how to know it works.

@@ -7,10 +7,10 @@ pkgs: vite, typescript
 ESM usa `import` y `export`; CommonJS usa `require` y `module.exports`. El entorno y la configuración determinan cómo se interpreta cada archivo. En HTML, un módulo nativo usa `<script type="module">`.
 
 ## Carga y Vite
-`import('./modulo.js')` devuelve una promesa y permite cargar código bajo demanda. Vite sirve módulos durante desarrollo y genera una salida para producción; comprueba los scripts y configuración del proyecto.
+`import('./modulo.js')` devuelve una promesa y permite cargar código bajo demanda. Vite sirve módulos durante desarrollo y genera una salida para producción; comprueba los scripts y configuración del proyecto. Desde Vite 8 el empaquetado lo hace Rolldown (en vez de Rollup) y la transformación Oxc (en vez de esbuild): las opciones `esbuild` y `optimizeDeps.esbuildOptions` están obsoletas.
 
 ## TypeScript
-`moduleResolution` debe reflejar el ejecutor: `bundler` para un bundler compatible; `node16` o `nodenext` para los modos correspondientes de Node. Revisa también `module`, extensiones y el campo `type` del paquete.
+`moduleResolution` debe reflejar el ejecutor: `bundler` para un bundler compatible; `node16` o `nodenext` para los modos correspondientes de Node. Revisa también `module`, extensiones y el campo `type` del paquete. `moduleResolution: node` quedó obsoleta en TypeScript 6 y desaparece en la 7.
 
 ## Decisiones rápidas
 | Pregunta | Respuesta |

@@ -11,8 +11,10 @@ pkgs: "@angular/core", "@angular/cli"
 | `@Input()` / `@Output()` | `input()`, `output()`, `model()` |
 | Constructor injection | `inject(Service)` |
 | `BehaviorSubject` for local state | **Signals**: `signal()`, `computed()`, `effect()` |
-| `zone.js` always | Zoneless change detection, increasingly used |
-| `ngModel` / reactive forms | Reactive forms (and signal-based forms, evolving) |
+| `zone.js` always | Zoneless by default since Angular 21 |
+| `Default` change detection | `OnPush` by default since Angular 22 (the old mode is now called `Eager`) |
+| `ngModel` / reactive forms | **Signal Forms** (stable in Angular 22) for new apps; reactive forms are still valid |
+| `@Injectable({providedIn: 'root'})` | `@Service()` (Angular 22) |
 
 ## A current component
 ```ts
@@ -35,7 +37,7 @@ export class CounterComponent {
 ## Key points
 - **Signals**: read with `()`, write with `set`/`update`. `computed` recalculates only if its dependencies change.
 - `@for` requires `track` (identity). It is the equivalent of `key`.
-- **HTTP**: `provideHttpClient()` and `HttpClient`; `httpResource` / `resource` for reactive data (an evolving API: check the docs for your version).
+- **HTTP**: `provideHttpClient()` and `HttpClient`; `httpResource` / `resource` for reactive data (stable in Angular 22).
 - **RxJS** is still useful for event streams; for simple state, signals.
 - **Router**: routes with `loadComponent` (lazy loading), functional guards.
 - CLI: `ng generate`, `ng update` (guided between versions), `ng build`.
@@ -45,11 +47,11 @@ export class CounterComponent {
 |---|---|
 | `NG0100 ExpressionChanged...` | A value changes after detection; move the logic or use signals |
 | `NG0303/NG0304 not a known element` | The component is not imported in the standalone `imports` |
-| `No provider for X` | Missing `providedIn: 'root'` or the provider |
-| Template does not update | `OnPush` + object mutation |
+| `No provider for X` | Missing `@Service()`, `providedIn: 'root'` or the provider |
+| Template does not update | `OnPush` (the default since Angular 22) + object mutation |
 
 > [!AI] With AI
-> Write "Angular standalone with signals and `@if/@for` control flow, no NgModules". If you see `*ngIf` or `@NgModule`, it is old code.
+> Write "Angular 22 standalone with signals and `@if/@for` control flow, no NgModules". If you see `*ngIf` or `@NgModule`, it is old code. For the latest, see [what's new in Angular](@/angular/novedades).
 
 === esquema
 # Modern

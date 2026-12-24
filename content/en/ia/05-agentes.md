@@ -1,7 +1,7 @@
 ---
 title: Building agents
 desc: AI agents combine models and tools in a loop. Explore a TypeScript skeleton, practical limits and cases where a simpler solution fits.
-pkgs: "@anthropic-ai/sdk", "@modelcontextprotocol/sdk"
+pkgs: "@anthropic-ai/sdk", "@modelcontextprotocol/client"
 ---
 ## What it is
 An agent is a **model in a loop with tools**: it decides, calls a tool, reads the result and decides again until it is done.
@@ -14,11 +14,11 @@ goal → the model picks an action → tool (read, search, run) → result → d
 ```ts
 import Anthropic from '@anthropic-ai/sdk';
 const client = new Anthropic();           // reads ANTHROPIC_API_KEY from the environment
-const messages = [{role: 'user', content: 'Summarise the TODOs in src/'}];
+const messages: Anthropic.MessageParam[] = [{role: 'user', content: 'Summarise the TODOs in src/'}];
 
 for (let step = 0; step < 10; step++) {    // step cap
   const r = await client.messages.create({
-    model: MODEL, max_tokens: 1024, tools, messages,
+    model: MODEL, max_tokens: 16000, tools, messages,
   });
   messages.push({role: 'assistant', content: r.content});
   if (r.stop_reason !== 'tool_use') break;
@@ -26,6 +26,9 @@ for (let step = 0; step < 10; step++) {    // step cap
   messages.push({role: 'user', content: results});
 }
 ```
+
+> [!NOTE] With current models
+> `max_tokens` includes thinking: set it too low and the answer is cut off. Check `stop_reason` before using the result (`max_tokens` and `refusal` also end the loop). SDK 1.x no longer has `temperature`, `top_p` or `top_k`. If you do not need to control every step, the SDK ships the loop: `client.beta.messages.toolRunner`.
 
 ## How not to lose control
 - **A cap on steps and spend**, always.

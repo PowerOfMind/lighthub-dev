@@ -15,15 +15,15 @@ A default option and when to look at another. Always check maintenance and versi
 | Simple global state (React) | **Zustand** | Jotai; Redux Toolkit if the team uses it |
 | Forms (React) | **React Hook Form** + Zod | TanStack Form |
 | Utility styles | **Tailwind CSS** | CSS Modules; native CSS with variables and `@layer` |
-| Accessible unstyled components | **Radix UI**, React Aria | Base UI; **shadcn/ui** as a copyable collection |
+| Accessible unstyled components | **Radix UI**, React Aria | Base UI (`@base-ui/react`); **shadcn/ui** as a copyable collection |
 | Icons | **Lucide** | Heroicons, Phosphor |
-| Dates | **date-fns** or `Intl` | Day.js; Temporal once you have support |
+| Dates | **date-fns** or `Intl` | Day.js; native `Temporal` if your browsers are recent |
 | Charts | **Recharts**, ECharts | D3 if you need total control |
 | Sortable/filterable tables | **TanStack Table** | AG Grid (large volumes) |
 | Animation | CSS + View Transitions | **Motion** (Framer Motion), GSAP |
 | Routing (React SPA) | **React Router**, TanStack Router | The framework's router |
 | Markdown on the web | **markdown-it**, remark/rehype | MDX for components inside |
-| Sanitise HTML | **DOMPurify** | native `sanitizer` when available |
+| Sanitise HTML | **DOMPurify** | native Sanitizer API: Chrome 159, Edge 159 and Firefox 158, but not Safari yet |
 | Lint and format | **ESLint** + **Prettier** | Biome (all in one) |
 | Package manager | **npm** / **pnpm** | Bun, Yarn |
 
@@ -35,7 +35,7 @@ A default option and when to look at another. Always check maintenance and versi
 5. No simpler native alternative (see [modern JS](@/js-ts/js-moderno)).
 
 > [!AI] Names the AI confuses
-> Ask for the exact version and package: `@tanstack/react-query` (v5) is not `react-query` (v3). `date-fns` v3/v4 changed imports. `react-router` v6/v7 is not v5.
+> Ask for the exact version and package: `@tanstack/react-query` (v5) is not `react-query` (v3). `date-fns` v3/v4 changed imports. `react-router` v8 drops `react-router-dom`: import from `react-router`.
 
 === esquema
 # Defaults

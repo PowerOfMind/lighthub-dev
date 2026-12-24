@@ -29,7 +29,7 @@ El código generado **compila y parece correcto**. Eso es justo el riesgo: la IA
 > "Revisa este endpoint como un pentester: lista accesos no autorizados posibles." Útil como segunda opinión. No sustituye pruebas reales ni una revisión humana de auth y pagos.
 
 > [!SEC] Marco de referencia
-> **OWASP Top 10** (aplicaciones web) y **OWASP Top 10 para LLM** (si tu app llama a modelos) son las listas a recorrer. Siguiente: [secretos](@/seguridad/secretos), [auth y datos](@/seguridad/auth-y-datos), [checklist](@/seguridad/checklist).
+> **OWASP Top 10:2025** (aplicaciones web) y **OWASP Top 10 para LLM** (si tu app llama a modelos) son las listas a recorrer. Siguiente: [secretos](@/seguridad/secretos), [auth y datos](@/seguridad/auth-y-datos), [checklist](@/seguridad/checklist).
 
 === esquema
 # Fallos típicos

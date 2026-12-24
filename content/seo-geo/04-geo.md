@@ -11,8 +11,11 @@ desc: GEO para mejorar la visibilidad de contenidos en respuestas de IA, con pr�
 4. **Hechos citables.** Cifras con fuente, definiciones claras, fechas, tablas. Las afirmaciones vagas no se citan.
 5. **Autoría y fecha visibles.** Señales de confianza (E-E-A-T): quién escribe, cuándo actualizó, fuentes.
 6. **Datos estructurados** coherentes con el contenido (ver [schema.org](@/seo-geo/datos-estructurados)).
-7. **Menciones externas**: ser citado o enlazado en otros sitios fiables pesa.
+7. **Menciones externas auténticas**: que otros sitios fiables te citen ayuda; fabricarlas, no.
 8. **Actualizar** lo que caduca (versiones, precios) y mostrar la fecha de revisión.
+
+> [!NOTE] Qué dice Google
+> Desde mayo de 2026 tiene una [guía oficial](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide): para sus respuestas con IA no hace falta trocear textos, reescribirlos para modelos, buscar menciones ni usar marcado especial. Los puntos 3 y 6 ayudan al lector y a los resultados enriquecidos, no son un truco para AI Overviews. Resumen en [novedades de SEO](@/seo-geo/novedades).
 
 ## Controlar a los bots
 `robots.txt` distingue bots de entrenamiento y de búsqueda. Ejemplos de agentes: `GPTBot` (entrenamiento OpenAI), `OAI-SearchBot` (búsqueda), `ClaudeBot`, `PerplexityBot`, `Google-Extended` (control de uso para Gemini). Bloquear el de entrenamiento no tiene por qué quitarte de los resultados de búsqueda. Revisa los nombres vigentes en la documentación de cada empresa.
@@ -24,7 +27,7 @@ Allow: /
 ```
 
 ## `llms.txt`
-Propuesta de fichero en Markdown en la raíz que resume el sitio y enlaza a las páginas clave para modelos. Es barato de generar (este sitio lo hace). **No hay evidencia sólida de que mejore las citas** y los grandes buscadores no lo han adoptado como estándar: trátalo como extra, no como estrategia.
+Propuesta de fichero en Markdown en la raíz que resume el sitio y enlaza a las páginas clave para modelos. Es barato de generar (este sitio lo hace). **No hay evidencia sólida de que mejore las citas** y Google dice expresamente que su buscador lo ignora: trátalo como extra, no como estrategia.
 
 ## Qué evitar
 - Prometer "posicionar en ChatGPT" con trucos. No hay un truco.
@@ -32,7 +35,7 @@ Propuesta de fichero en Markdown en la raíz que resume el sitio y enlaza a las 
 - Medir solo clics: mide también menciones y tráfico de referencia desde herramientas de IA.
 
 > [!NOTE] Cómo medir
-> Busca tus preguntas objetivo en varios asistentes con búsqueda, anota si te citan, y repite cada mes. Los analytics muestran visitas con referrer de dominios de asistentes.
+> Para Google, usa los informes de IA de Search Console (clics, CTR y cuota de impresiones). Para el resto, busca tus preguntas objetivo en varios asistentes con búsqueda, anota si te citan, y repite cada mes. Los analytics muestran visitas con referrer de dominios de asistentes.
 
 === esquema
 # Qué funciona

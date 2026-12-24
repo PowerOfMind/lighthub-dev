@@ -1,14 +1,14 @@
 ---
 title: SDKs y herramientas para apps con IA
 desc: Herramientas de IA para crear aplicaciones con modelos, con opciones de SDK, streaming, agentes, búsqueda semántica y evaluación.
-pkgs: "@anthropic-ai/sdk", openai, ai, "@modelcontextprotocol/sdk", langchain
+pkgs: "@anthropic-ai/sdk", openai, ai, "@modelcontextprotocol/server", "@modelcontextprotocol/client", langchain
 ---
 | Necesidad | Opción |
 |---|---|
 | Llamar a un modelo | SDK oficial del proveedor (`@anthropic-ai/sdk`, `openai`, `@google/genai`) |
 | Capa común entre proveedores, streaming y UI de chat | **Vercel AI SDK** (`ai`) |
 | Agentes con herramientas | SDK de agentes del proveedor, o tu bucle propio (ver [Crear agentes](@/ia/agentes)) |
-| Conectar herramientas externas | **MCP** (`@modelcontextprotocol/sdk`) |
+| Conectar herramientas externas | **MCP** (`@modelcontextprotocol/server` · `@modelcontextprotocol/client`) |
 | Salida estructurada (JSON validado) | Esquema Zod + modo estructurado/tool use del proveedor |
 | Embeddings + búsqueda semántica | Postgres + **pgvector**, o Qdrant/Pinecone |
 | Orquestación compleja | LangGraph; evalúa si un bucle simple basta |

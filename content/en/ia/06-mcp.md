@@ -1,7 +1,7 @@
 ---
 title: MCP: connecting tools
 desc: MCP connects AI agents to tools and data through a shared protocol. Learn about servers, setup, useful cases and security trade-offs.
-pkgs: "@modelcontextprotocol/sdk"
+pkgs: "@modelcontextprotocol/server", "@modelcontextprotocol/client"
 ---
 **MCP** (Model Context Protocol) is an open standard that lets an agent use external tools and data (GitHub, databases, browser, calendar) through a common interface. An MCP server exposes *tools*, *resources* and *prompts*.
 
@@ -17,7 +17,7 @@ claude mcp list
 
 ## When it does not
 - If there is a reliable CLI (`gh`, `psql`), the agent uses it with less context cost than a server with 30 tools.
-- Every described tool takes up context. Enable only the ones you use.
+- Tools take up context: Claude Code defers their definitions and loads only the names, but other clients load them in full. Enable only the ones you use.
 
 > [!SEC] An MCP server is code you run
 > - Install only servers from authors you know; check which permissions it asks for.
@@ -27,6 +27,28 @@ claude mcp list
 
 ## Build your own
 Official SDKs in TypeScript and Python. Define each tool with a clear name, a description of when to use it and a validated input schema.
+
+```bash
+npm install @modelcontextprotocol/server zod
+```
+```ts
+import { McpServer } from '@modelcontextprotocol/server';
+import { StdioServerTransport } from '@modelcontextprotocol/server/stdio';
+import * as z from 'zod/v4';
+
+const server = new McpServer({ name: 'greetings', version: '1.0.0' });
+server.registerTool('greet', {
+  description: 'Greet someone by name',
+  inputSchema: z.object({ name: z.string() }),
+}, async ({ name }) => ({ content: [{ type: 'text', text: `Hello, ${name}!` }] }));
+
+await server.connect(new StdioServerTransport());
+```
+
+> [!WARN] The package has changed
+> Since SDK v2 (27 July 2026) TypeScript uses `@modelcontextprotocol/server` and `@modelcontextprotocol/client`. The old `@modelcontextprotocol/sdk` (v1) only gets fixes for at least six months after that, and it is the one most AIs will write. More in [what is new in AI](@/ia/novedades).
+
+Source: [TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk).
 
 === esquema
 # What it is

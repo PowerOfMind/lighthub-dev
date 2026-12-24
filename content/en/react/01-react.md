@@ -30,6 +30,7 @@ For server data use **TanStack Query** (or your framework's data loading), not a
 - `ref` as a normal prop (no `forwardRef` in new components).
 - **Custom elements** supported natively (properties and events).
 - **Server Components** and Server Actions (in frameworks like Next); the **React Compiler** memoises automatically when enabled.
+- Then came `<Activity>` and `useEffectEvent` (19.2), and `<ViewTransition>`, `Fragment` refs and `browser()` (19.3). See [what is new in React and Next.js](@/react/novedades).
 
 ## Errors that repeat
 | Symptom | Cause |

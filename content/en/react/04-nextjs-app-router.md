@@ -9,8 +9,10 @@ In App Router, pages and layouts are Server Components by default. Use `"use cli
 ## Routes and states
 `app/page.tsx` defines a page; folders and `[id]` segments define routes. `layout.tsx` shares UI, `loading.tsx` shows a fallback and `error.tsx` handles segment errors as a Client Component.
 
+`middleware.ts` was renamed to `proxy.ts` in Next.js 16, exporting a `proxy` function. Use it to redirect, not as your only permission check.
+
 ## Data and hydration
-Fetch data in an async Server Component and handle errors. Cache behavior and defaults depend on version and configuration: check the docs for your version. To avoid hydration errors, the first client render must match the server HTML; avoid random dates or `window` there.
+Fetch data in an async Server Component and handle errors. In Next.js 16 with `cacheComponents: true`, nothing is cached unless you ask: mark the function or component with `'use cache'` and set its lifetime with `cacheLife`, and wrap anything that must be read on every request in `<Suspense>`. `params`, `searchParams`, `cookies()` and `headers()` are asynchronous: use `await`. To avoid hydration errors, the first client render must match the server HTML; avoid random dates or `window` there.
 
 ## Quick decisions
 | Question | Answer |

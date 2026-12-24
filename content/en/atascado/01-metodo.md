@@ -26,7 +26,7 @@ desc: AI debugging helps developers break repeated failed fixes with minimal rep
 ## A question that gets an answer (human or AI)
 ```text
 I want: <goal>
-Environment: Node 22, Vite 7, Windows 11
+Environment: Node 26, Vite 8, Windows 11
 Minimal code: <20 lines>
 Expected: <...>  Got: <full error>
 Already tried: <1>, <2>

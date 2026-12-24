@@ -11,8 +11,10 @@ pkgs: "@angular/core", "@angular/cli"
 | `@Input()` / `@Output()` | `input()`, `output()`, `model()` |
 | Constructor para inyectar | `inject(Servicio)` |
 | `BehaviorSubject` para estado local | **Signals**: `signal()`, `computed()`, `effect()` |
-| `zone.js` siempre | Detección sin zonas (*zoneless*) cada vez más usada |
-| `ngModel` / reactive forms | Reactive forms (y formularios con signals, en evolución) |
+| `zone.js` siempre | *Zoneless* por defecto desde Angular 21 |
+| Detección de cambios `Default` | `OnPush` por defecto desde Angular 22 (el modo anterior se llama `Eager`) |
+| `ngModel` / reactive forms | **Signal Forms** (estables en Angular 22) en apps nuevas; reactive forms siguen siendo válidos |
+| `@Injectable({providedIn: 'root'})` | `@Service()` (Angular 22) |
 
 ## Componente actual
 ```ts
@@ -35,7 +37,7 @@ export class ContadorComponent {
 ## Claves
 - **Signals**: lee con `()`, escribe con `set`/`update`. `computed` se recalcula solo si cambian sus dependencias.
 - `@for` exige `track` (identidad). Es el equivalente de `key`.
-- **HTTP**: `provideHttpClient()` y `HttpClient`; `httpResource` / `resource` para datos reactivos (API en evolución: revisa la doc de tu versión).
+- **HTTP**: `provideHttpClient()` y `HttpClient`; `httpResource` / `resource` para datos reactivos (estables en Angular 22).
 - **RxJS** sigue siendo útil para flujos de eventos; para estado simple, signals.
 - **Router**: rutas con `loadComponent` (carga diferida), guards funcionales.
 - CLI: `ng generate`, `ng update` (guiado entre versiones), `ng build`.
@@ -45,11 +47,11 @@ export class ContadorComponent {
 |---|---|
 | `NG0100 ExpressionChanged...` | Valor cambia tras la detección; mueve la lógica o usa signals |
 | `NG0303/NG0304 not a known element` | Falta importar el componente en `imports` del standalone |
-| `No provider for X` | Falta `providedIn: 'root'` o el provider |
-| Plantilla no se actualiza | `OnPush` + mutación de objeto |
+| `No provider for X` | Falta `@Service()`, `providedIn: 'root'` o el provider |
+| Plantilla no se actualiza | `OnPush` (el valor por defecto desde Angular 22) + mutación de objeto |
 
 > [!AI] Con IA
-> Escribe "Angular standalone con signals y control flow `@if/@for`, sin NgModules". Si ves `*ngIf` o `@NgModule`, es código antiguo.
+> Escribe "Angular 22 standalone con signals y control flow `@if/@for`, sin NgModules". Si ves `*ngIf` o `@NgModule`, es código antiguo. Lo último, en [novedades de Angular](@/angular/novedades).
 
 === esquema
 # Moderno
