@@ -36,7 +36,7 @@ lsof -i :3000
 node -v
 echo "24" > .nvmrc      # y "engines" en package.json
 ```
-En diciembre de 2026 usa Node 24 o 26 (LTS). Node 20 dejó de tener soporte en abril de 2026 y Node 22 lo pierde en abril de 2027.
+En diciembre de 2026 usa Node 24 o 26 (LTS); si es la 26, la 26.15.1 o posterior, por seguridad. Node 20 dejó de tener soporte en abril de 2026 y Node 22 lo pierde en abril de 2027.
 
 "Funciona en mi máquina" suele ser Node distinto, lockfile ignorado o variable no definida en CI.
 

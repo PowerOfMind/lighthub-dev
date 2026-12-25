@@ -6,7 +6,8 @@ Atajos para cuando la IA no te da la solución: guías cortas de Lit, JS/TS, Rea
 ```bash
 python build.py                 # genera dist/
 python -m http.server 8793 -d dist
-python tools/check_updates.py   # comprueba versiones npm y fuentes oficiales
+python tools/check_updates.py   # comprueba versiones, seguridad, modelos de IA y fuentes oficiales
+python tools/test_vigilante.py  # pruebas del vigilante, sin red
 ```
 
 ## Contenido
@@ -17,9 +18,10 @@ Cada sección (salvo `atascado`) abre con `00-novedades.md`: qué ha cambiado, q
 Las secciones se declaran en `T` de `build.py` para cada idioma; el nombre del sitio, en `SITE`.
 
 ## Cómo se mantiene al día
-- `.github/workflows/vigilante.yml` (lunes): ejecuta `tools/check_updates.py`, guarda `data/versions.json` y `data/fuentes.json`, redespliega y abre una incidencia si hay versiones nuevas o entradas nuevas en blogs/releases oficiales.
+- `.github/workflows/vigilante.yml` (lunes y jueves): ejecuta `tools/check_updates.py`, guarda los datos y redespliega. **Solo avisa** de seguridad alta o crítica, versiones mayores, modelos de IA nuevos (Anthropic, OpenAI, Google), anuncios que casen con el campo `avisa` de cada fuente y fuentes que fallan tres veces seguidas. Menores y parches van al resumen de la ejecución.
+- Los avisos se acumulan en **una** incidencia abierta con la etiqueta `vigilante`. Al cerrarla, el siguiente aviso abre otra. Cada línea dice qué páginas revisar.
 - `.github/workflows/pages.yml`: construye y publica en GitHub Pages en cada push a `main`.
-- Fuentes vigiladas: `data/fuentes.json`.
+- Añadir una fuente: entrada en `data/fuentes.json` con `url` (Atom o RSS) y, si debe avisar, `avisa` (expresión regular sobre el título). `data/vigilante.json` es su memoria: no se edita a mano.
 
 ## Despliegue
 

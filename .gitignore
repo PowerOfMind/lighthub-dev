@@ -1,6 +1,7 @@
 dist/
 __pycache__/
 data/changes.md
+data/resumen.md
 .env*
 
 .vercel

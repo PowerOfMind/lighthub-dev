@@ -6,15 +6,18 @@
   },
   "React (blog)": {
    "url": "https://react.dev/rss.xml",
-   "ultimo": "React 19.3"
+   "ultimo": "React 19.3",
+   "avisa": "."
   },
   "Angular (blog)": {
    "url": "https://blog.angular.dev/feed",
-   "ultimo": "Wrapping Up the Year: Angular 22 Highlights, Resource Snapshots, and Signal-First Mastery ⚡"
+   "ultimo": "Wrapping Up the Year: Angular 22 Highlights, Resource Snapshots, and Signal-First Mastery ⚡",
+   "avisa": "(?i)angular v?\\d+(\\.0)?\\b.*(available|here|release)|announcing angular|securit"
   },
   "TypeScript (releases)": {
    "url": "https://github.com/microsoft/TypeScript/releases.atom",
-   "ultimo": "vscode-typescript/v1.1.0"
+   "ultimo": "vscode-typescript/v1.1.0",
+   "avisa": "^TypeScript \\d+\\.\\d+(\\.\\d+)?$"
   },
   "Vite (releases)": {
    "url": "https://github.com/vitejs/vite/releases.atom",
@@ -26,11 +29,13 @@
   },
   "Model Context Protocol (releases)": {
    "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/releases.atom",
-   "ultimo": "2026-07-28"
+   "ultimo": "2026-07-28",
+   "avisa": "^\\d{4}-\\d{2}-\\d{2}$"
   },
   "OWASP Top 10 LLM (releases)": {
    "url": "https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/releases.atom",
-   "ultimo": "OWASP Top 10 for Large Language Model Applications - 2025"
+   "ultimo": "OWASP Top 10 for Large Language Model Applications - 2025",
+   "avisa": "."
   },
   "web.dev (blog)": {
    "url": "https://web.dev/feed.xml",
@@ -39,6 +44,21 @@
   "Chrome for Developers (blog)": {
    "url": "https://developer.chrome.com/static/blog/feed.xml",
    "ultimo": "Polyfill view transitions with view-transitions-mock"
+  },
+  "Next.js (blog)": {
+   "url": "https://nextjs.org/feed.xml",
+   "avisa": "(?i)securit|vulnerab|deprecat|^next\\.js \\d+(\\.\\d+)?$",
+   "ultimo": "Deprecating webpack support as Next.js moves to Turbopack"
+  },
+  "Expo (changelog)": {
+   "url": "https://expo.dev/changelog/rss.xml",
+   "avisa": "(?i)^(expo )?sdk \\d+( is now available)?$|securit|vulnerab",
+   "ultimo": "Expo SDK 59 Beta is now available"
+  },
+  "Node.js (seguridad)": {
+   "url": "https://nodejs.org/en/feed/vulnerability.xml",
+   "avisa": ".",
+   "ultimo": "Node.js 26.15.1 fixes a critical vulnerability in JSON.parse"
   }
  },
  "checked": "2026-12-21"

@@ -6,7 +6,7 @@ pkgs: @anthropic-ai/claude-code, @openai/codex, vite, vitest
 You are going to build a small but real app, an **expense tracker** that stores its data in the browser, without writing the code by hand. What you learn here is not the app but the method: **specify, plan, build in parts, check**. Set aside an hour.
 
 ## What you need
-- Node 24 or 26, and git.
+- Node 24, or 26.15.1 onwards, and git.
 - An agent: **Claude Code** or **Codex**. The prompts work for both.
 ```bash
 # Claude Code (macOS, Linux, WSL)

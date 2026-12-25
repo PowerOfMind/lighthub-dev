@@ -36,7 +36,7 @@ lsof -i :3000
 node -v
 echo "24" > .nvmrc      # and "engines" in package.json
 ```
-In December 2026 use Node 24 or 26 (LTS). Node 20 reached end of life in April 2026 and Node 22 does in April 2027.
+In December 2026 use Node 24 or 26 (LTS); if it is 26, use 26.15.1 or later for security. Node 20 reached end of life in April 2026 and Node 22 does in April 2027.
 
 "Works on my machine" is usually a different Node, an ignored lockfile or a variable not defined in CI.
 

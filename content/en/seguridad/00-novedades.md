@@ -3,10 +3,11 @@ title: What's new in web security in 2026
 desc: What's new in web security to review your project: OWASP Top 10:2025, a critical React flaw, scripts blocked in npm 12 and changes in MCP.
 pkgs: npm, next, react, dompurify, @modelcontextprotocol/server
 ---
-Reviewed in December 2026. If you do one thing, make it this: **check that your React and Next.js are patched**. The rest can wait until tomorrow.
+Reviewed in December 2026. If you do one thing, make it this: **check that your Node 26, React and Next.js are patched**. The rest can wait until tomorrow.
 
 ## Do this today
 ```bash
+node -v      # if it is 26.x, it must be 26.15.1 or later
 npm ls react-server-dom-webpack react-server-dom-turbopack next react-router
 npm audit
 ```
@@ -15,6 +16,8 @@ npm audit
 If your React does not use a server, this flaw does not affect you.
 
 **Next.js** released another batch of high-severity patches on 15 December 2026: install **16.5.2 or 15.5.31, or later**. The same announcement says that bypassing `proxy.ts` (formerly `middleware.ts`) **no longer counts as a vulnerability**: it is not a security boundary. Check permissions in the page, the action or the data layer.
+
+**Node.js 26 before 26.15.1** has a critical flaw in `JSON.parse` (CVE-2026-143945, published on 17 December 2026): anyone who can send JSON to your server can crash it or run code. A `try/catch` **does not protect you**. Node 24 and 22 are not affected. Also check the version on your hosting, in your Docker images and in CI. [Official notice](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability).
 
 ## OWASP Top 10:2025
 | Rank | Risk | What changes for you |
@@ -70,6 +73,7 @@ Source: [React advisory](https://react.dev/blog/2025/12/03/critical-security-vul
 
 === esquema
 # Urgent
+- Node 26 — move to 26.15.1 or later.
 - CVE-2025-55182 — upgrade React and your framework if you use a server.
 # OWASP 2025
 - A03 — supply chain: packages, CI and accounts.

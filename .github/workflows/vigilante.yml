@@ -1,27 +1,41 @@
 name: Vigilar novedades
 on:
-  schedule: [{ cron: "0 6 * * 1" }]   # lunes 06:00 UTC
+  schedule: [{ cron: "0 6 * * 1,4" }]   # lunes y jueves 06:00 UTC
   workflow_dispatch:
 permissions: { contents: write, issues: write, actions: write }
+concurrency: { group: vigilante }
 jobs:
   vigilar:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
+      - run: python tools/test_vigilante.py
       - run: python tools/check_updates.py
-      - name: Guardar datos y avisar
+      - name: Resumen de la ejecución
+        run: cat data/resumen.md >> "$GITHUB_STEP_SUMMARY"
+      # El aviso va antes de guardar: si falla, la próxima ejecución vuelve a detectar lo mismo.
+      - name: Avisar solo si hay algo que revisar
+        if: hashFiles('data/changes.md') != ''
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh label create vigilante --color 0a66d6 --description "Novedades que obligan a revisar contenido" --force
+          n=$(gh issue list --label vigilante --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body-file data/changes.md
+          else
+            gh issue create --title "Contenido por revisar" --label vigilante --body-file data/changes.md
+          fi
+      - name: Guardar datos y republicar
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           git config user.name "lighthub-vigilante"
           git config user.email "actions@users.noreply.github.com"
-          git add data/versions.json data/fuentes.json
+          git add data/versions.json data/fuentes.json data/vigilante.json
           if ! git diff --cached --quiet; then
-            git commit -m "Datos de versiones y fuentes: comprobación semanal"
+            git commit -m "Datos de versiones y fuentes: comprobación automática"
+            git pull --rebase
             git push
             gh workflow run pages.yml
-          fi
-          if [ -f data/changes.md ]; then
-            gh issue create --title "Novedades por revisar ($(date +%F))" --body-file data/changes.md
           fi

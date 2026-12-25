@@ -43,7 +43,7 @@ Así `npx tsc` es la 7 y `npx tsc6`, la 6.
 - Base para que Vue, Svelte o Astro integren sus ficheros en el propio `tsc` (*content mappers*): depende de que cada proyecto lo adopte.
 
 ## Node
-- **26** es LTS desde el 28 de octubre de 2026; **24**, desde 2025. **22** acaba en abril de 2027 y **20** ya no recibe parches.
+- **26** es LTS desde el 28 de octubre de 2026 (usa **26.15.1 o posterior**: las anteriores tienen un [fallo crítico](@/seguridad/novedades)); **24**, desde 2025. **22** acaba en abril de 2027 y **20** ya no recibe parches.
 - **TypeScript sin compilar**: `node app.ts` funciona porque Node borra los tipos (estable desde 24.12). No comprueba tipos ni lee `tsconfig.json`, y no admite `enum` ni otra sintaxis que genere código.
 
 ```bash

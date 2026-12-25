@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "pkgs": {
   "@angular/cli": {
    "v": "22.3.2"
@@ -45,9 +45,6 @@
   },
   "@modelcontextprotocol/client": {
    "v": "2.6.0"
-  },
-  "@modelcontextprotocol/sdk": {
-   "v": "1.32.3"
   },
   "@modelcontextprotocol/server": {
    "v": "2.6.0"
